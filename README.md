@@ -4,6 +4,19 @@
 
 模块只注入 `system_server`（`android` 框架进程），不注入被启动的普通应用。
 
+## 亲测设备
+
+以下设备已实机验证可用：模块已启用、作用域勾选「系统框架」，系统 `relay_beat` 心跳正常写入，hook 已注入运行。
+
+| 项目 | 实测版本 / 型号 |
+| --- | --- |
+| 设备 | OnePlus PKX110（一加 13T，型号 `PKX110`，设备代号 `OP60F5L1`） |
+| 系统版本 | Android 15 / API 35，构建号 `PKX110_15.0.2.108(CN01)` |
+| 内核 | `6.6.30-android15-8-g06c41a4a6e98-abogki395793266-4k` |
+| Root / 框架载体 | KernelSU v3.2.5（`me.weishu.kernelsu`） |
+| Xposed 框架 | NexAlloy / ReVanced Xposed 2.0.112（`io.github.chsbuffer.revancedxposed`） |
+| 模块作用域 | 系统框架（`android`） |
+
 ## 工作原理
 
 模块入口 `RelayEntry` 仅在 `packageName == "android"` 时安装 hook，挂载点为 `com.android.server.wm.ActivityStarter` 的全部 `execute` 方法。
